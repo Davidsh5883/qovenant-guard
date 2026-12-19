@@ -1,0 +1,28 @@
+$ python3 tests/test_guard.py
+PASS test_address_lookalike_blocks
+PASS test_deposit_to_claim_blocks
+PASS test_exact_known_address_ok
+PASS test_never_guarantees_safety
+PASS test_plain_official_style_text_low
+PASS test_seed_request_blocks
+PASS test_shortener_and_bait_domain_warns
+PASS test_unlimited_unverified_approval_blocks
+All 8 offline tests passed.
+
+$ python3 qovenant_guard.py --text "Enter your seed phrase within 10 minutes to claim your free 5 ETH" --url "https://bit.ly/claim-now"
+Qovenant Guard: BLOCK  risk 100/100 (critical)
+  [CRITICAL +60] seed_request: Asks for a seed phrase / private key. No legitimate claim ever needs it.
+  [WARN +15] false_urgency: Uses time pressure to stop you checking.
+  [WARN +15] unrealistic_reward: Promises guaranteed / unrealistic rewards.
+  [WARN +20] url_shortener: Shortened link hides the real destination.
+Safe next step: Do not sign or send. Verify only through the project's official channel you open yourself.
+
+$ python3 qovenant_guard.py --approval --unlimited
+Qovenant Guard: BLOCK  risk 70/100 (critical)
+  [CRITICAL +60] unlimited_unverified_spender: Unlimited approval to an unverified spender can drain the token later.
+Safe next step: Do not sign or send. Verify only through the project's official channel you open yourself.
+
+$ python3 qovenant_guard.py --text "Monthly community update" --url "https://example.org/blog"
+Qovenant Guard: ALLOW_WITH_CAUTION  risk 0/100 (low)
+  [INFO +0] no_signal: No known scam signal in the checked input.
+Safe next step: No known scam signal found — that is not a guarantee. Still compare the full address and amount before signing.
