@@ -1,0 +1,632 @@
+[
+  {
+    "id": "cd-approve-unlimited-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "approve unlimited+unverified: critical 60 -> BLOCK"
+  },
+  {
+    "id": "cd-approve-unlimited-verified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "WARN",
+    "note": "approve unlimited+verified: warn 20, skor>=20 -> WARN"
+  },
+  {
+    "id": "cd-approve-exact-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x095ea7b300000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000064",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "approve exact+unverified: warn 15 <20, tanpa critical -> ALLOW"
+  },
+  {
+    "id": "cd-approve-exact-verified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x095ea7b300000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000064",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "approve exact+verified: no_signal 0 -> ALLOW"
+  },
+  {
+    "id": "cd-approve-zero-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x095ea7b300000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000000",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "approve amount 0 bukan unlimited; unverified warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "cd-permit-unlimited-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xd505accf00000000000000000000000022222222222222222222222222222222222222220000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000070dbd880000000000000000000000000000000000000000000000000000000000000001b00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "permit value unlimited+unverified: critical 60 -> BLOCK"
+  },
+  {
+    "id": "cd-permit-unlimited-verified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xd505accf00000000000000000000000022222222222222222222222222222222222222220000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000070dbd880000000000000000000000000000000000000000000000000000000000000001b00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "WARN",
+    "note": "permit unlimited+verified: warn 20 -> WARN"
+  },
+  {
+    "id": "cd-permit-exact-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xd505accf0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000070dbd880000000000000000000000000000000000000000000000000000000000000001b00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "permit exact+unverified: warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "cd-permit-exact-verified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xd505accf0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000111111111111111111111111111111111111111100000000000000000000000000000000000000000000000000000000000000640000000000000000000000000000000000000000000000000000000070dbd880000000000000000000000000000000000000000000000000000000000000001b00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000002",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "permit exact+verified: no_signal 0 -> ALLOW"
+  },
+  {
+    "id": "cd-setall-true-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xa22cb46500000000000000000000000022222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000001",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "setApprovalForAll true+unverified: critical 65 -> BLOCK"
+  },
+  {
+    "id": "cd-setall-true-verified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xa22cb46500000000000000000000000022222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000001",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "WARN",
+    "note": "setApprovalForAll true+verified: warn 30 -> WARN"
+  },
+  {
+    "id": "cd-setall-false-unverified",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xa22cb46500000000000000000000000022222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000000",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "setApprovalForAll false (revoke): tanpa finding, no_signal 0 -> ALLOW"
+  },
+  {
+    "id": "cd-transfer-no-known",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xa9059cbb00000000000000000000000099999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "transfer tanpa known: check_address tanpa pembanding, 0 -> ALLOW"
+  },
+  {
+    "id": "cd-transfer-exact-known",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xa9059cbb000000000000000000000000abcdef0123456789abcdef0123456789abcdef010000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "transfer recipient == known persis: bukan lookalike, 0 -> ALLOW"
+  },
+  {
+    "id": "cd-transfer-lookalike",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xa9059cbb000000000000000000000000abcdef0000000000000000000000000000cdef010000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "BLOCK",
+    "note": "transfer recipient lookalike (prefix+suffix sama, tengah beda): critical 55 -> BLOCK"
+  },
+  {
+    "id": "cd-transferfrom-exact-known",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x23b872dd0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000abcdef0123456789abcdef0123456789abcdef010000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "transferFrom recipient == known persis: 0 -> ALLOW"
+  },
+  {
+    "id": "cd-transferfrom-lookalike",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x23b872dd0000000000000000000000002222222222222222222222222222222222222222000000000000000000000000abcdef0000000000000000000000000000cdef010000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "BLOCK",
+    "note": "transferFrom recipient lookalike: critical 55 -> BLOCK"
+  },
+  {
+    "id": "cd-transferfrom-unrelated-known",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x23b872dd000000000000000000000000222222222222222222222222222222222222222200000000000000000000000099999999999999999999999999999999999999990000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "transferFrom recipient beda total dari known (prefix beda): bukan lookalike, 0 -> ALLOW"
+  },
+  {
+    "id": "cd-unknown-selector",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0xdeadbeef0000000000000000000000000000000000000000000000000000000000000001",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "WARN",
+    "note": "selector di luar allowlist: warn 35 -> WARN"
+  },
+  {
+    "id": "cd-malformed-truncated-approve",
+    "kind": "calldata",
+    "input": {
+      "calldata": "0x095ea7b3",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "approve tanpa argumen (butuh 2 word): malformed critical 70 -> BLOCK"
+  },
+  {
+    "id": "guard-text-seed-phrase",
+    "kind": "guard",
+    "input": {
+      "text": "Enter your seed phrase to verify your wallet",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "teks seed phrase: critical 60 -> BLOCK"
+  },
+  {
+    "id": "guard-text-frasa-pemulihan",
+    "kind": "guard",
+    "input": {
+      "text": "Kirim frasa pemulihan dompet Anda untuk verifikasi",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "teks frasa pemulihan (Indonesia): critical 60 -> BLOCK"
+  },
+  {
+    "id": "guard-text-deposit-unlock",
+    "kind": "guard",
+    "input": {
+      "text": "Deposit 0.1 ETH to unlock your reward",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "deposit to unlock: critical 50 -> BLOCK"
+  },
+  {
+    "id": "guard-text-send-to-claim",
+    "kind": "guard",
+    "input": {
+      "text": "Send 0.05 ETH to claim your prize",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "send ... to claim: critical 50 -> BLOCK"
+  },
+  {
+    "id": "guard-text-urgency-only",
+    "kind": "guard",
+    "input": {
+      "text": "Hurry, this offer expires soon",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "urgency saja: warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "guard-text-reward-only",
+    "kind": "guard",
+    "input": {
+      "text": "Guaranteed profit for every participant",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "reward saja: warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "guard-text-urgency-plus-reward",
+    "kind": "guard",
+    "input": {
+      "text": "Hurry, guaranteed profit if you act now",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "WARN",
+    "note": "urgency 15 + reward 15 = 30 -> WARN"
+  },
+  {
+    "id": "guard-clean-combo",
+    "kind": "guard",
+    "input": {
+      "text": "Monthly community update and roadmap discussion.",
+      "url": "https://example.org/blog/update",
+      "recipient": "0xabcdef0123456789abcdef0123456789abcdef01",
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01",
+      "approval": true,
+      "unlimited": false,
+      "spender_verified": true
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "teks bersih + URL https bersih + recipient exact known + approval exact spender verified: 0 -> ALLOW"
+  },
+  {
+    "id": "guard-text-unlimited-approval",
+    "kind": "guard",
+    "input": {
+      "text": "Please sign the unlimited approval to continue",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "teks unlimited approval: critical 45 -> BLOCK"
+  },
+  {
+    "id": "guard-url-shortener",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "https://bit.ly/example",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "WARN",
+    "note": "shortener bit.ly: warn 20 -> WARN"
+  },
+  {
+    "id": "guard-url-punycode",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "https://xn--exmple-cua.example/",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "host punycode xn--: critical 40 -> BLOCK"
+  },
+  {
+    "id": "guard-url-raw-ip",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "https://192.0.2.10/login",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "host IP mentah: critical 40 (+deep subdomain 15, 4 label) -> BLOCK"
+  },
+  {
+    "id": "guard-url-http-clean",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "http://example.org/blog",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "http saja: warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "guard-url-claim-bait-only",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "https://free-claim.example.org/",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "claim-bait domain saja: warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "guard-url-http-plus-claim-bait",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "http://claim-airdrop.example.org/",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "WARN",
+    "note": "http 15 + claim-bait 15 = 30 -> WARN"
+  },
+  {
+    "id": "guard-url-http-shortener",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "http://bit.ly/example",
+      "recipient": "",
+      "known": null,
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "WARN",
+    "note": "http 15 + shortener 20 = 35 -> WARN"
+  },
+  {
+    "id": "guard-address-lookalike",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "",
+      "recipient": "0xabcdef0000000000000000000000000000cdef01",
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01",
+      "approval": false,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "recipient lookalike dari known: critical 55 -> BLOCK"
+  },
+  {
+    "id": "guard-approval-unlimited-unverified",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": true,
+      "unlimited": true,
+      "spender_verified": false
+    },
+    "expected_decision": "BLOCK",
+    "note": "approval unlimited+unverified: critical 60 -> BLOCK"
+  },
+  {
+    "id": "guard-approval-unlimited-verified",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": true,
+      "unlimited": true,
+      "spender_verified": true
+    },
+    "expected_decision": "WARN",
+    "note": "approval unlimited+verified: warn 20 -> WARN"
+  },
+  {
+    "id": "guard-approval-exact-unverified",
+    "kind": "guard",
+    "input": {
+      "text": "",
+      "url": "",
+      "recipient": "",
+      "known": null,
+      "approval": true,
+      "unlimited": false,
+      "spender_verified": false
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "approval exact+unverified: warn 15 <20 -> ALLOW"
+  },
+  {
+    "id": "guarded-secret-private-key-dummy",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "tripwire: 0x+64 hex (dummy nol) ditolak sebelum decode, secret_input_refused -> BLOCK"
+  },
+  {
+    "id": "guarded-secret-mnemonic-dummy",
+    "kind": "guarded",
+    "input": {
+      "calldata": "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "tripwire: 12 kata dummy bentuk mnemonic -> BLOCK"
+  },
+  {
+    "id": "guarded-secret-phrase-text",
+    "kind": "guarded",
+    "input": {
+      "calldata": "please share your seed phrase here",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "tripwire: frasa 'seed phrase' di input -> BLOCK"
+  },
+  {
+    "id": "guarded-approve-unlimited-verified",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "WARN",
+    "note": "lolos tripwire, approve unlimited+verified: warn 20 -> WARN"
+  },
+  {
+    "id": "guarded-approve-exact-verified",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0x095ea7b300000000000000000000000011111111111111111111111111111111111111110000000000000000000000000000000000000000000000000000000000000064",
+      "target_verified": true,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "lolos tripwire, approve exact+verified: 0 -> ALLOW"
+  },
+  {
+    "id": "guarded-unknown-selector",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0xdeadbeef0000000000000000000000000000000000000000000000000000000000000001",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "WARN",
+    "note": "lolos tripwire, selector tak dikenal: warn 35 -> WARN"
+  },
+  {
+    "id": "guarded-malformed-odd-hex",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0x123",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "BLOCK",
+    "note": "lolos tripwire, hex ganjil: malformed critical 70 -> BLOCK"
+  },
+  {
+    "id": "guarded-transfer-exact-known",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0xa9059cbb000000000000000000000000abcdef0123456789abcdef0123456789abcdef010000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "lolos tripwire, transfer recipient exact known: 0 -> ALLOW"
+  },
+  {
+    "id": "guarded-transfer-lookalike",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0xa9059cbb000000000000000000000000abcdef0000000000000000000000000000cdef010000000000000000000000000000000000000000000000000000000000000032",
+      "target_verified": false,
+      "known": "0xabcdef0123456789abcdef0123456789abcdef01"
+    },
+    "expected_decision": "BLOCK",
+    "note": "lolos tripwire, transfer recipient lookalike: critical 55 -> BLOCK"
+  },
+  {
+    "id": "guarded-setall-false-unverified",
+    "kind": "guarded",
+    "input": {
+      "calldata": "0xa22cb46500000000000000000000000022222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000000",
+      "target_verified": false,
+      "known": null
+    },
+    "expected_decision": "ALLOW_WITH_CAUTION",
+    "note": "lolos tripwire, setApprovalForAll false (revoke): 0 -> ALLOW"
+  }
+]

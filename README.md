@@ -42,13 +42,27 @@ python3 qovenant_guard.py --text "..." --json
 
 # Offline unit tests (no network, no wallet, no funds)
 python3 tests/test_guard.py
+
+# 50-case benchmark (Pass^k stability) and MCP server for other agents
+python3 benchmark.py --pass-k 3
+python3 qovenant_mcp.py          # stdio JSON-RPC, read-only tools
+
+# Multi-agent orchestrator: planner/verifier + honest provider registry
+# (Claude/GPT API unverified, Manus not connected -> local fallback)
+python3 qovenant_multiagent.py --show-registry
+python3 qovenant_multiagent.py --providers claude,gpt,local --calldata 0x...
+
+# TypeScript SDK (zero dependencies, Node >= 24)
+cd sdk/typescript && npm test
 ```
 
 Exit code `2` means policy `BLOCK`, so Guard can gate a script/agent
 workflow: a downstream agent must stop, not retry around it.
 
 See `examples/example-output.txt` for captured real output (19 Dec 2026:
-8/8 offline tests pass).
+8/8 offline tests pass). See `docs/INTEGRATION.md` for the MCP server,
+the 50-case benchmark, and the TypeScript SDK (parity-verified 50/50
+against the same vectors).
 
 ## What it checks
 
@@ -84,20 +98,30 @@ Designed for the Terminal 3 Developer Platform model: each check should
 run as a scoped, revocable **member-delegation** call under a Terminal 3
 DID (`did:t3n:...`), so the agent holds no standing access — only the
 one function the user granted, for the hosts the user allowed, revocable
-at any time. **That SDK integration is not wired yet** (no T3N API key /
-DID / credits claimed at time of writing); the local policy engine above
-is the part that works today, with tests. Next step: authenticate with
-`@terminal3/t3n-sdk`, register the agent DID, and expose `check_*` as
-delegated functions, then measure real usage via credits consumed across
-unique DIDs — no user or traction numbers are claimed before that exists.
+at any time. **That SDK integration is not wired yet**: a Terminal 3 DID
+and sandbox credits have been claimed, but no delegated call runs today,
+and the grant submission is made without SDK integration, stated plainly.
+The local policy engine above — now with MCP server, 50-case benchmark,
+and TypeScript SDK — is the part that works today, with tests. Next step:
+authenticate with `@terminal3/t3n-sdk`, register the agent DID, and expose
+`check_*` as delegated functions, then measure real usage via credits
+consumed across unique DIDs — no user or traction numbers are claimed
+before that exists.
 
 ## Honest status / limitations
 
-- Working today: offline CLI policy gate, JSON output, 8 unit tests,
-  captured example output. Adapted from the Qovenant concept and the
-  Open Agentic Web Challenge scope (link/claim inspection agent).
-- Not yet: Terminal 3 SDK/DID integration, hosted web UI, on-chain
-  contract/approval lookups, domain-reputation feeds, user dashboard.
+- Working today: offline CLI policy gate, calldata decoder agent,
+  structured verdicts with secret tripwire + human checkpoint, MCP
+  server (4 read-only tools), 50-case benchmark (Pass^3 stable),
+  TypeScript SDK at parity with the Python core, JSON output,
+  multi-agent orchestrator (planner -> policy -> advisory -> verifier,
+  provider registry with honest statuses, local fallback; no external
+  model API is connected or claimed — see `docs/MULTI-AGENT.md`).
+  Tests: guard 8, agent 6, frontier 9, benchmark 4, MCP 10, SDK 16,
+  multiagent 12.
+- Not yet: Terminal 3 SDK delegation, hosted web UI, Permit2/multicall
+  decoding, on-chain contract/approval lookups, domain-reputation
+  feeds, user dashboard, external audit.
 - Builder: Pak Han (Indonesia), GitHub `Davidsh5883`. Adult, no formal
   employment history claimed; volunteer work in crypto projects and
   community safety education. This is an early prototype, not a product
